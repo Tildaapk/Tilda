@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unirse a lista en Tildá</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #F4F9F6; color: #12261C; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; padding: 20px; }
+    .card { background: white; padding: 32px 24px; border-radius: 24px; box-shadow: 0 10px 25px rgba(27,107,68,0.1); max-width: 380px; width: 100%; }
+    h1 { color: #1B6B44; margin: 0 0 8px; font-size: 26px; }
+    p { color: #4A6356; line-height: 1.5; margin-bottom: 24px; }
+    .code { background: #E6F4EC; color: #1B6B44; font-weight: bold; font-size: 22px; letter-spacing: 2px; padding: 12px; border-radius: 12px; margin-bottom: 24px; }
+    .btn { display: block; background: #1B6B44; color: white; text-decoration: none; padding: 16px; border-radius: 16px; font-weight: bold; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tildá</h1>
+    <p>Te invitaron a compartir una lista de compras en tiempo real.</p>
+    <div class="code" id="codeBox">...</div>
+    <a id="openBtn" class="btn" href="#">Abrir en Tildá</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get("c") || window.location.hash.replace("#", "") || "").trim().toUpperCase();
+    document.getElementById("codeBox").textContent = code || "SIN CÓDIGO";
+    if (code) {
+      const deepLink = "tilda://join/" + encodeURIComponent(code);
+      document.getElementById("openBtn").href = deepLink;
+      window.location.replace(deepLink);
+    }
+  </script>
+</body>
+</html>
